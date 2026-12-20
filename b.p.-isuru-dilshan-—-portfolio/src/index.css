@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-sans: "Outfit", "Noto Sans Sinhala", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #f4f7fb;
+    background-image:
+      radial-gradient(900px 520px at 12% -6%, rgba(245, 158, 11, 0.12), transparent 60%),
+      radial-gradient(780px 480px at 90% 4%, rgba(14, 165, 233, 0.10), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  html.dark body {
+    background-color: #070c18;
+    background-image:
+      radial-gradient(900px 520px at 12% -6%, rgba(245, 158, 11, 0.16), transparent 60%),
+      radial-gradient(780px 480px at 90% 4%, rgba(56, 189, 248, 0.13), transparent 60%);
+  }
+
+  html[lang="si"] body {
+    line-height: 1.82;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgba(56, 189, 248, 0.28);
+    color: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print,
+  .screen-only,
+  main > section:not(.print-cv-only),
+  header,
+  footer,
+  [role="dialog"] {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  section,
+  article {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-print,
+  .print-cv-only {
+    display: block !important;
+  }
+}
